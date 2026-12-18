@@ -1,0 +1,27 @@
+<div class="christmas-snowfall" [class.reduced]="reducedMotion()" aria-hidden="true" #snowfall>
+  @for (flake of flakes; track flake.id) {
+    <svg
+      class="snow-crystal"
+      [style.left.%]="flake.left"
+      [style.width.px]="flake.size"
+      [style.height.px]="flake.size"
+      [style.--flake-delay]="flake.delay + 's'"
+      [style.--flake-duration]="flake.duration + 's'"
+      [style.--flake-drift.px]="flake.drift"
+      viewBox="0 0 40 40"
+    >
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M20 3v34M6 11.5l28 17M6 28.5l28-17" />
+        <path
+          d="m20 3-5 5m5-5 5 5M20 37l-5-5m5 5 5-5M6 11.5l7 1m-7-1 1 7M34 28.5l-7-1m7 1-1-7M6 28.5l7-1m-7 1 1-7M34 11.5l-7 1m7-1-1 7"
+        />
+      </g>
+    </svg>
+  }
+</div>
+
+<div class="christmas-snowman" aria-hidden="true">
+  <img src="/assets/christmas/snowman-animated-3366ffd9.svg" alt="" />
+</div>
+
+<div class="christmas-overlay" aria-hidden="true" #overlay></div>

@@ -1,0 +1,15 @@
+dist/
+node_modules/
+*.log
+.env
+.env.*
+!.env.example
+.tmp/
+.test-data/
+coverage/
+*.tsbuildinfo
+.angular/
+.sites-runtime/
+.image-originals/
+.vercel
+.env*

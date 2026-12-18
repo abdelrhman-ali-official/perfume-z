@@ -1,0 +1,173 @@
+:host {
+  position: static;
+}
+
+.christmas-snowfall {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 21;
+  color: rgba(128, 156, 176, 0.9);
+  opacity: 0.55;
+  filter: drop-shadow(0 1px 2px rgba(27, 62, 54, 0.18));
+}
+
+.snow-crystal {
+  position: absolute;
+  top: -30px;
+  pointer-events: none;
+  opacity: 0.4;
+  animation: snow-fall var(--flake-duration) linear var(--flake-delay) infinite;
+}
+
+.snow-crystal:nth-child(3n) {
+  opacity: 0.78;
+}
+
+.snow-crystal:nth-child(4n) {
+  opacity: 0.62;
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.7));
+}
+
+@keyframes snow-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  45% {
+    transform: translate3d(calc(var(--flake-drift) * 0.7), 48vh, 0) rotate(160deg);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift), 110vh, 0) rotate(360deg);
+  }
+}
+
+.christmas-snowman {
+  position: fixed;
+  left: 10px;
+  bottom: 0;
+  width: 200px;
+  z-index: 23;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(23, 45, 38, 0.14));
+}
+
+.christmas-snowman img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.christmas-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+}
+
+:host ::ng-deep .santa-delivery-unit {
+  position: fixed;
+  z-index: 51;
+  will-change: transform;
+  filter: drop-shadow(0 16px 20px rgba(23, 35, 31, 0.22));
+}
+
+:host ::ng-deep .delivery-vehicle-motion {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+
+:host ::ng-deep .delivery-motion-trail {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: 1%;
+  width: 24%;
+  height: 14%;
+  background:
+    radial-gradient(circle, rgba(255, 246, 213, 0.95) 0 2px, transparent 3px) 15% 65% / 8px 8px
+      no-repeat,
+    radial-gradient(circle, rgba(244, 216, 156, 0.9) 0 1.5px, transparent 3px) 52% 25% / 7px 7px
+      no-repeat,
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 3px) 82% 72% / 7px 7px
+      no-repeat;
+  filter: drop-shadow(0 0 4px rgba(255, 237, 191, 0.75));
+  animation: delivery-trail-glint 0.38s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes delivery-trail-glint {
+  from {
+    opacity: 0.28;
+    transform: translateX(3px) scale(0.82);
+  }
+  to {
+    opacity: 0.92;
+    transform: translateX(-2px) scale(1.08);
+  }
+}
+
+:host ::ng-deep .delivery-sleigh {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+:host ::ng-deep .cargo-product {
+  position: absolute;
+  z-index: 2;
+  left: 72%;
+  top: 59%;
+  width: 26%;
+  height: 17.33%;
+  border: 1px solid rgba(220, 172, 109, 0.72);
+  border-radius: 8px;
+  background: rgba(248, 242, 229, 0.92);
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(48deg);
+  filter: drop-shadow(0 4px 5px rgba(27, 18, 10, 0.36));
+  pointer-events: none;
+}
+
+:host ::ng-deep .cargo-logo {
+  position: absolute;
+  z-index: 3;
+  left: 69.78%;
+  top: 80.08%;
+  width: 25.25%;
+  height: 10.3125%;
+  object-fit: contain;
+  transform: translate(-50%, -50%) rotate(48deg);
+  filter: drop-shadow(0 1px 2px rgba(48, 34, 20, 0.22));
+  pointer-events: none;
+}
+
+.reduced .snow-crystal,
+.reduced {
+  animation: none !important;
+}
+
+@media (max-width: 700px) {
+  .christmas-snowfall {
+    opacity: 0.8;
+  }
+
+  .christmas-snowman {
+    width: clamp(150px, 44vw, 180px);
+    left: 2px;
+  }
+
+  .snow-crystal:nth-child(n + 19) {
+    display: none;
+  }
+}
